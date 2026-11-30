@@ -3,17 +3,358 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <title>Food Drone • Delivery Autónomo Aéreo</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="#inicio" class="brand" data-nav="inicio" aria-label="Food Drone Inicio">
+          <span class="brand__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+              <rect x="6" y="10" width="12" height="3" rx="1.5" fill="#FFFFFF" />
+              <rect x="30" y="10" width="12" height="3" rx="1.5" fill="#FFFFFF" />
+              <path d="M12 13V18H36V13" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+              <rect x="17" y="17" width="14" height="7" rx="3.5" fill="#FFFFFF" />
+              <path d="M19 24L16 31M29 24L32 31" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              <rect x="15" y="29" width="18" height="12" rx="2.5" fill="#FFD166" stroke="#FFFFFF" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="brand__name">Food Drone</span>
+        </a>
+
+        <button type="button" class="location-picker" id="btnOpenLocation" aria-label="Seleccionar punto de aterrizaje">
+          <span class="location-picker__pin" aria-hidden="true">📍</span>
+          <span class="location-picker__text">
+            <small class="location-picker__label">¿Dónde enviamos tu dron?</small>
+            <strong class="location-picker__value" id="currentZoneText">
+              Enviar a Caracas, Chacao (Establecer punto de aterrizaje)
+            </strong>
+          </span>
+          <span class="location-picker__drone" aria-hidden="true">🛸</span>
+        </button>
+
+        <nav class="topbar__nav" aria-label="Navegación principal">
+          <button type="button" class="nav-pill is-active" data-nav="inicio">1. Inicio</button>
+          <button type="button" class="nav-pill" data-nav="listado">2. Listado</button>
+          <button type="button" class="nav-pill" data-nav="detalle">3. Detalle</button>
+          <button type="button" class="cart-btn" id="btnGoCart" aria-label="Ver carga del dron">
+            🛒 <span id="cartCountBadge">0</span>
+          </button>
+        </nav>
+      </div>
     </header>
+
     <main>
-      <!-- Pantalla 1 de 3 -->
+      <!-- PANTALLA 1 DE 3: INICIO -->
+      <section id="screen-inicio" class="screen is-visible" aria-label="Pantalla de Inicio">
+        <div class="hero">
+          <div class="container hero__grid">
+            <div class="hero__content">
+              <span class="hero__badge">📡 Telemetría activa • Rango máx. 60 km</span>
+              <h1 class="hero__title">¡TU COMIDA LLEGA VOLANDO!</h1>
+              <p class="hero__subtitle">
+                El primer delivery autónomo con drones en Venezuela. Sin tráfico, directo a tu punto de aterrizaje.
+              </p>
+
+              <form class="hero-search" id="heroSearchForm">
+                <input
+                  type="text"
+                  id="heroAddressInput"
+                  class="hero-search__input"
+                  placeholder="Introduce tu dirección o restaurante para habilitar el vuelo..."
+                  aria-label="Dirección o restaurante"
+                />
+                <button type="submit" class="hero-search__btn">Buscar</button>
+              </form>
+            </div>
+
+            <div class="hero__visual" aria-hidden="true">
+              <div class="radar-card">
+                <div class="drone-hero-svg">
+                  <svg viewBox="0 0 180 120" width="180" height="120" fill="none">
+                    <rect x="18" y="22" width="46" height="6" rx="3" fill="#FFD166" />
+                    <rect x="116" y="22" width="46" height="6" rx="3" fill="#FFD166" />
+                    <path d="M41 28V44H139V28" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round" />
+                    <rect x="64" y="38" width="52" height="20" rx="10" fill="#F8FAFC" />
+                    <circle cx="90" cy="48" r="5" fill="#EA044E" />
+                    <path d="M72 58L64 76M108 58L116 76" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+                    <rect x="62" y="72" width="56" height="36" rx="6" fill="#EA044E" stroke="#FFFFFF" stroke-width="3" />
+                    <text x="90" y="94" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold" font-family="sans-serif">
+                      FOOD DRONE
+                    </text>
+                  </svg>
+                </div>
+                <p class="radar-card__status">● Flota operativa: 10 drones por base</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="container section-block" aria-label="Categorías">
+          <div class="categories-row" id="categoriesContainer">
+            <button type="button" class="cat-item" data-category="Hamburguesas">
+              <span class="cat-item__circle">🍔</span>
+              <span class="cat-item__name">Hamburguesas</span>
+            </button>
+            <button type="button" class="cat-item" data-category="Pollo">
+              <span class="cat-item__circle">🍗</span>
+              <span class="cat-item__name">Pollo</span>
+            </button>
+            <button type="button" class="cat-item" data-category="Pizza">
+              <span class="cat-item__circle">🍕</span>
+              <span class="cat-item__name">Pizza</span>
+            </button>
+            <button type="button" class="cat-item" data-category="Sushi">
+              <span class="cat-item__circle">🍣</span>
+              <span class="cat-item__name">Sushi</span>
+            </button>
+            <button type="button" class="cat-item" data-category="Postres">
+              <span class="cat-item__circle">🍰</span>
+              <span class="cat-item__name">Postres</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="container section-block">
+          <div class="dual-sections">
+            <div>
+              <div class="section-header">
+                <h2>Drones activos esta semana</h2>
+                <button type="button" class="link-btn" data-nav="listado">Ver todos →</button>
+              </div>
+              <div class="cards-grid cards-grid--compact" id="activeDronesGrid"></div>
+            </div>
+
+            <div>
+              <div class="section-header">
+                <h2>Mejores restaurantes con despacho aéreo</h2>
+                <button type="button" class="link-btn" data-nav="listado">Explorar →</button>
+              </div>
+              <div class="cards-grid cards-grid--compact" id="topAirGrid"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- PANTALLA 2 DE 3: LISTADO -->
+      <section id="screen-listado" class="screen" aria-label="Pantalla de Listado">
+        <div class="container section-block">
+          <div class="breadcrumb">
+            <button type="button" class="link-btn" data-nav="inicio">Inicio</button>
+            <span>/</span>
+            <strong>Restaurantes con cobertura aérea</strong>
+          </div>
+
+          <div class="listado-header">
+            <div>
+              <h1>Restaurantes disponibles en tu radio de vuelo</h1>
+              <p class="muted-text" id="listadoSubtitle">
+                Mostrando locales con drones disponibles para Caracas, Chacao (lat: 10.495, lon: -66.853)
+              </p>
+            </div>
+
+            <div class="listado-controls">
+              <select id="categoryFilterSelect" class="control-select" aria-label="Filtrar por categoría">
+                <option value="Todas">Todas las categorías</option>
+                <option value="Hamburguesas">Hamburguesas</option>
+                <option value="Pollo">Pollo</option>
+                <option value="Pizza">Pizza</option>
+                <option value="Sushi">Sushi</option>
+                <option value="Postres">Postres</option>
+              </select>
+
+              <select id="sortFilterSelect" class="control-select" aria-label="Ordenar restaurantes">
+                <option value="tiempo">Ordenar: Menor tiempo de vuelo</option>
+                <option value="rating">Ordenar: Mejor calificación</option>
+                <option value="drones">Ordenar: Más drones en base</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid--full" id="fullCatalogGrid"></div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 3 DE 3: DETALLE Y DESPACHO -->
+      <section id="screen-detalle" class="screen" aria-label="Pantalla de Detalle">
+        <div class="container section-block">
+          <div class="breadcrumb">
+            <button type="button" class="link-btn" data-nav="inicio">Inicio</button>
+            <span>/</span>
+            <button type="button" class="link-btn" data-nav="listado">Listado</button>
+            <span>/</span>
+            <strong id="detailBreadcrumbName">Detalle del local</strong>
+          </div>
+
+          <div class="detail-banner" id="detailBanner"></div>
+
+          <div class="detail-layout">
+            <div>
+              <h2 class="detail-section-title">Menú habilitado para transporte aéreo</h2>
+              <div class="menu-grid" id="detailMenuGrid"></div>
+            </div>
+
+            <aside class="drone-panel" aria-label="Panel de despacho de dron">
+              <div class="drone-panel__header">
+                <h3>🛸 Bahía de Carga del Dron</h3>
+                <span class="fifo-tag">Cola FIFO Activa</span>
+              </div>
+
+              <div class="weight-box">
+                <div class="weight-box__labels">
+                  <span>Carga útil actual:</span>
+                  <strong id="currentWeightText">0.00 kg / 5.00 kg</strong>
+                </div>
+                <div class="weight-bar">
+                  <div class="weight-bar__fill" id="weightBarFill" style="width: 0%"></div>
+                </div>
+                <small class="muted-text">Límite estructural por aeronave: 5.00 kg</small>
+              </div>
+
+              <div class="cart-items" id="cartItemsList">
+                <p class="empty-cart">Aún no has agregado platos a la cápsula del dron.</p>
+              </div>
+
+              <div class="cart-summary">
+                <div class="summary-row">
+                  <span>Envío aéreo (Dron autónomo)</span>
+                  <strong class="free-text">GRATIS</strong>
+                </div>
+                <div class="summary-row summary-row--total">
+                  <span>Total a pagar</span>
+                  <strong id="cartTotalPrice">$0.00</strong>
+                </div>
+                <button type="button" class="dispatch-btn" id="btnDispatchDrone" disabled>
+                  Confirmar pago y despachar dron
+                </button>
+              </div>
+
+              <div class="flight-tracker is-hidden" id="flightTrackerBox">
+                <div class="flight-tracker__top">
+                  <strong id="assignedDroneCode">DRON-CCS-01</strong>
+                  <span class="status-pill" id="flightStageBadge">En cola FIFO</span>
+                </div>
+                <p id="flightStatusMessage" class="flight-tracker__msg"></p>
+                <div class="flight-progress">
+                  <div class="flight-progress__bar" id="flightProgressBar"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer></footer>
+
+    <!-- MODAL 1: SELECTOR DE ZONA -->
+    <div class="modal-backdrop is-hidden" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-card__header">
+          <h3 id="modalTitle">📍 Establecer punto de aterrizaje</h3>
+          <button type="button" class="close-modal-btn" id="btnCloseLocation" aria-label="Cerrar">✕</button>
+        </div>
+        <p class="muted-text">
+          Selecciona tu zona en Caracas para recalcular coordenadas (<code>lat</code>/<code>lon</code>), cobertura y tiempo de vuelo:
+        </p>
+        <div class="zone-options" id="zoneOptionsList"></div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: MAPA DE CONFIRMACIÓN EN TIEMPO REAL E INDICACIONES DE ATERRIZAJE -->
+    <div
+      class="modal-backdrop is-hidden"
+      id="landingConfirmModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmMapTitle"
+    >
+      <div class="modal-card modal-card--wide">
+        <div class="modal-card__header">
+          <h3 id="confirmMapTitle">🛰️ Mapa de confirmación y zona de aterrizaje</h3>
+          <button type="button" class="close-modal-btn" id="btnCloseConfirmModal" aria-label="Cerrar">✕</button>
+        </div>
+
+        <p class="muted-text" style="margin: 6px 0 12px">
+          Verifica tu ubicación en tiempo real y confirma las tres indicaciones de seguridad para autorizar el aterrizaje del dron.
+        </p>
+
+        <!-- Barra de geolocalización GPS en tiempo real -->
+        <div class="gps-toolbar">
+          <button type="button" class="gps-btn" id="btnGetRealTimeLocation">
+            📡 Detectar ubicación GPS en tiempo real
+          </button>
+          <span class="gps-status" id="gpsStatusBadge">Usando punto de zona</span>
+        </div>
+
+        <div class="coords-readout" id="realtimeCoordsText">
+          Coordenadas de aterrizaje: Lat 10.49580, Lon -66.85370
+        </div>
+
+        <!-- Mapa interactivo en vivo -->
+        <div class="live-map-wrapper">
+          <iframe
+            id="osmLiveMap"
+            title="Mapa en tiempo real del punto de aterrizaje"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-66.8587%2C10.4908%2C-66.8487%2C10.5008&layer=mapnik&marker=10.4958%2C-66.8537"
+            loading="lazy"
+          ></iframe>
+          <div class="map-target-badge">🎯 Helipuerto activo</div>
+        </div>
+
+        <!-- Referencia exacta opcional -->
+        <input
+          type="text"
+          id="landingReferenceInput"
+          class="reference-input"
+          placeholder="Referencia visual del punto abierto (ej. Patio delantero, estacionamiento despejado...)"
+        />
+
+        <!-- 3 Indicaciones obligatorias para aterrizar -->
+        <div class="safety-checklist">
+          <p class="safety-checklist__title">Indicaciones obligatorias para el descenso del dron:</p>
+
+          <label class="safety-check">
+            <input type="checkbox" id="termOpenSpace" class="landing-term-checkbox" />
+            <span>
+              <strong>1. Lugar abierto y despejado:</strong> Confirmo que me encuentro en un espacio abierto (sin techos, árboles ni cables eléctricos) donde el dron puede posicionarse y bajar de manera correcta.
+            </span>
+          </label>
+
+          <label class="safety-check">
+            <input type="checkbox" id="termClearRadius" class="landing-term-checkbox" />
+            <span>
+              <strong>2. Perímetro de seguridad libre:</strong> Garantizo que el área de aterrizaje estará libre de personas, niños, mascotas u obstáculos en un radio de 3 metros.
+            </span>
+          </label>
+
+          <label class="safety-check">
+            <input type="checkbox" id="termAcceptLanding" class="landing-term-checkbox" />
+            <span>
+              <strong>3. Aceptación de términos de aterrizaje:</strong> Acepto los términos y protocolos de entrega aérea autónoma para que el dron pueda aterrizar en mi ubicación.
+            </span>
+          </label>
+        </div>
+
+        <button type="button" class="dispatch-btn" id="btnConfirmAndLaunch" disabled>
+          🛸 Aceptar términos y autorizar aterrizaje del dron
+        </button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <strong>Food Drone</strong>
+          <p class="muted-text">Logística aérea autónoma • Flota de 10 drones por restaurante • Máx. 5 kg / 60 km.</p>
+        </div>
+        <div class="footer__links">
+          <button type="button" class="link-btn" data-nav="inicio">Inicio</button>
+          <button type="button" class="link-btn" data-nav="listado">Listado</button>
+          <button type="button" class="link-btn" data-nav="detalle">Detalle</button>
+        </div>
+      </div>
+    </footer>
+
     <script src="./main.js"></script>
   </body>
 </html>
